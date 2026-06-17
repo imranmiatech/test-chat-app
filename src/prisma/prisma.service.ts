@@ -1,5 +1,6 @@
 import { Injectable, OnModuleInit, OnModuleDestroy } from '@nestjs/common';
-import { PrismaClient } from 'generated/prisma/client';
+import { PrismaClient } from '../../generated/prisma/client';
+import type { PrismaClient as GeneratedPrismaClient } from '../../generated/prisma/internal/class';
 import { PrismaPg } from '@prisma/adapter-pg';
 
 @Injectable()
@@ -7,6 +8,8 @@ export class PrismaService
   extends PrismaClient
   implements OnModuleInit, OnModuleDestroy
 {
+  declare readonly user: GeneratedPrismaClient['user'];
+
   constructor() {
     super({
       adapter: new PrismaPg({
@@ -26,4 +29,3 @@ export class PrismaService
     console.log('Disconnected from the database');
   }
 }
-
